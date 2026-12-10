@@ -26,12 +26,16 @@ diff --git d-i/build/config/common d-i/build/config/common
 index 99f80ea..bba752c 100644
 --- d-i/build/config/common
 +++ d-i/build/config/common
-@@ -11,7 +11,7 @@
+@@ -11,7 +11,11 @@
  
  # Default kernel ABI version to use. Append a kernel flavour to
  # produce KERNELVERSION.
 -LINUX_KERNEL_ABI ?= 5.10.0-10
++ifneq ($(filter amd64 arm64,$(ARCH)),)
++LINUX_KERNEL_ABI ?= 5.10.0-60
++else
 +LINUX_KERNEL_ABI ?= 5.10.0-27
++endif
  
  # Always "di" these days
  KERNEL_FLAVOUR ?= di

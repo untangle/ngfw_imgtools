@@ -36,7 +36,11 @@ ifeq ($(ARCHITECTURE),i386)
 else
   KERNEL_ARCH := $(ARCHITECTURE)
 endif
+ifneq ($(filter amd64 arm64,$(ARCHITECTURE)),)
+KERNEL_VERSION := 5.10.0-60
+else
 KERNEL_VERSION := 5.10.0-27
+endif
 KERNEL := linux-image-$(KERNEL_VERSION)-untangle-$(KERNEL_ARCH)
 ISO_IMAGE := ngfw-+FLAVOR++REGION_NAME++SERIAL+-$(VERSION)_$(REPOSITORY)_$(ARCHITECTURE)_$(DISTRIBUTION)_$(shell date --iso-8601=seconds)_$(shell hostname -s).iso
 WAF_ISO_IMAGE := waf-+FLAVOR+-$(VERSION)_$(REPOSITORY)_$(ARCHITECTURE)_$(DISTRIBUTION)_$(shell date --iso-8601=seconds)_$(shell hostname -s).iso
